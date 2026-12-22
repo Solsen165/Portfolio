@@ -1,0 +1,172 @@
+---
+import { Image } from 'astro:assets';
+import profile_image from '../assets/profile.jpg';
+
+const name = "Islam Abouzeid";
+const title = "Full Stack Developer";
+const location = "Egyptian living in China";
+const logos = {
+    dotnet: "https://cdn.simpleicons.org/dotnet/512BD4",
+    vue: "https://cdn.simpleicons.org/vuedotjs/4FC08D",
+    angular: "https://cdn.simpleicons.org/angular/DD0031",
+};
+---
+
+    <header class="about-header">
+        <div class="info">
+            <h1 class="info-name" id="about-name">{name}</h1>
+            <p class="info-title">{title}</p>
+            <p class="info-location">
+                <span class="location-dot" aria-hidden="true"></span>
+                {location}
+            </p>
+        </div>
+        <div class="profile-image">
+            <Image src={profile_image} alt={name} />
+        </div>
+    </header>
+
+    <div class="accent-rule" aria-hidden="true"></div>
+
+    <div class="about-body">
+        <p>
+            I'm a full-stack developer specializing in
+            <span class="technology"><img src={logos.dotnet} alt="" aria-hidden="true" />.NET</span>.
+        </p>
+        <p>
+            I build desktop applications with
+            <span class="technology"><img src={logos.dotnet} alt="" aria-hidden="true" />WPF</span>, 
+            as well as web applications with
+            <span class="technology"><img src={logos.dotnet} alt="" aria-hidden="true" />ASP.NET</span>
+            and
+            <span class="technology"><img src={logos.vue} alt="" aria-hidden="true" />Vue</span>
+            or
+            <span class="technology"><img src={logos.angular} alt="" aria-hidden="true" />Angular</span>.
+        </p>
+        <p>
+            I've also mentored fellow students in competitive programming and supported their participation in ICPC competitions.
+        </p>
+    </div>
+
+
+<style>
+    :root {
+        --accent: #A44A2F;
+    }
+
+    .about-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+    }
+
+    .info {
+        
+    }
+
+    .info-name {
+        margin: 0;
+        font-size: clamp(1.65rem, 5vw, 2.2rem);
+        font-weight: 700;
+        letter-spacing: -0.055em;
+        line-height: 1.08;
+    }
+
+    .info-title {
+        margin: 8px 0 0;
+        color: #485268;
+        font-size: 1rem;
+        font-weight: 500;
+    }
+
+    .info-location {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin: 12px 0 0;
+        color: var(--muted);
+        font-size: 0.82rem;
+    }
+
+    .location-dot {
+        width: 7px;
+        height: 7px;
+        background: var(--accent);
+        border-radius: 50%;
+    }
+    
+    .profile-image {
+        border-radius: 20px;
+        width: 100px;
+        height: 100px;
+        overflow: hidden;
+
+        border-style: solid;
+        border-color: black;
+    }
+
+    .profile-image img {
+        display: block;
+        width: 180px;
+        height: auto;
+        margin: -50% -50%;
+    }
+
+    .accent-rule {
+        height: 1px;
+        margin: 24px 0 20px;
+        background: var(--accent)
+    }
+
+    .about-body {
+        max-width: 62ch;
+    }
+
+    .about-body p {
+        margin: 0;
+        color: #4f596c;
+        font-size: 0.95rem;
+        line-height: 1.75;
+    }
+
+    .about-body p + p {
+        margin-top: 12px;
+    }
+
+    .technology {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        margin: 0 2px;
+        padding: 2px 8px;
+        color: black;
+        background: white;
+        border: 1px solid var(--accent);
+        border-radius: 5px;
+        font-size: 0.88em;
+        font-weight: 600;
+        line-height: 1.5;
+        vertical-align: baseline;
+        white-space: nowrap;
+    }
+
+    .technology img {
+        width: 1em;
+        height: 1em;
+        object-fit: contain;
+    }
+
+    @media (max-width: 420px) {
+        .about-header {
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .profile-image {
+            flex-basis: 84px;
+            width: 84px;
+            height: 84px;
+        }
+    }
+</style>

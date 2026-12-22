@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" href="/favicon.ico" />
+		<meta name="generator" content={Astro.generator} />
+	</head>
+	<div class="container">
+		<slot />
+    </div>
+</html>
+
+<style>
+    :root {
+        --card-color: bisque;
+    }
+	
+    .container {
+        background-color: var(--card-color);
+        width: fit-content;
+
+        border: 2px;
+        border-color: black;
+        border-style: solid;
+        border-radius: 5px;
+
+        box-shadow: 5px 5px rgba(148, 145, 145, 0.5);
+
+        padding: 10px;
+
+    }
+
+</style>
