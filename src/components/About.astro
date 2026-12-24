@@ -2,6 +2,9 @@
 import { Image } from 'astro:assets';
 import profile_image from '../assets/profile.jpg';
 import icpc_logo from '../assets/icpc.ico';
+import Location_icon from '../assets/location.svg';
+import Github_icon from '../assets/github-icon.svg';
+import Email_icon from '../assets/email.svg';
 
 const name = "Islam Abouzeid";
 const title = "Full Stack Developer";
@@ -19,9 +22,19 @@ const logos = {
             <h1 class="info-name" id="about-name">{name}</h1>
             <p class="info-title">{title}</p>
             <p class="info-location">
-                <span class="location-dot" aria-hidden="true"></span>
+                <Location_icon class="info-icon"/>
                 {location}
             </p>
+            <div class="links">
+                <a class="info-link" href="islammohsen165@gmail.com">
+                    <Email_icon class="info-icon"/>
+                    islammohsen165@gmail.com
+                </a>
+                <a class="info-link" href="github.com/Solsen165">
+                    <Github_icon class="info-icon"/>
+                    Solsen165
+                </a>
+            </div>
         </div>
         <div class="profile-image">
             <Image src={profile_image} alt={name} />
@@ -102,20 +115,37 @@ const logos = {
         font-weight: 500;
     }
 
+    .info-location,
+    .info-link {
+        color: var(--muted);
+        font-size: 0.82rem;
+    }
+
     .info-location {
         display: flex;
         align-items: center;
         gap: 8px;
         margin: 12px 0 0;
-        color: var(--muted);
-        font-size: 0.82rem;
     }
 
-    .location-dot {
-        width: 7px;
-        height: 7px;
-        background: var(--accent);
-        border-radius: 50%;
+    .links {
+        display: flex;
+        flex-direction: row;
+        align-items: flex-start;
+        gap: 6px;
+        margin-top: 8px;
+    }
+
+    .info-link {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        text-decoration: none;
+    }
+    .info-icon {
+        width: 1em;
+        height: 1em;
+        fill: var(--accent);
     }
     
     .profile-image {
