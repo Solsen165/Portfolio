@@ -15,10 +15,13 @@
 <style>
     :root {
         --card-color: bisque;
+        --shadow-color: rgba(148, 145, 145, 0.5);
     }
 	
     .container {
-        background-color: var(--card-color);
+        position: relative;
+        isolation: isolate;
+        background-color: transparent;
         width: fit-content;
 
         border: 2px;
@@ -26,10 +29,21 @@
         border-style: solid;
         border-radius: 5px;
 
-        box-shadow: 5px 5px rgba(148, 145, 145, 0.5);
+        box-shadow: 5px 5px var(--shadow-color);
 
         padding: 10px;
 
+    }
+
+    .container::before {
+        position: absolute;
+        z-index: -1;
+        inset: 0;
+        border-radius: 3px;
+        background-color: var(--card-color);
+        content: "";
+        pointer-events: none;
+        mask: url(#about-card-mask);
     }
 
 </style>

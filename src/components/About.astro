@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import profile_image from '../assets/profile.jpg';
+import icpc_logo from '../assets/icpc.ico';
 
 const name = "Islam Abouzeid";
 const title = "Full Stack Developer";
@@ -9,6 +10,7 @@ const logos = {
     dotnet: "https://cdn.simpleicons.org/dotnet/512BD4",
     vue: "https://cdn.simpleicons.org/vuedotjs/4FC08D",
     angular: "https://cdn.simpleicons.org/angular/DD0031",
+    icpc: icpc_logo,
 };
 ---
 
@@ -44,9 +46,29 @@ const logos = {
             <span class="technology"><img src={logos.angular} alt="" aria-hidden="true" />Angular</span>.
         </p>
         <p>
-            I've also mentored fellow students in competitive programming and supported their participation in ICPC competitions.
+            I've also mentored fellow students in competitive programming and supported their participation in 
+            <span class="technology"><img src={logos.icpc}/>ICPC</span>
+            competitions.
         </p>
     </div>
+
+    <svg class="mask-definitions" aria-hidden="true">
+        <defs>
+            <mask
+                id="about-card-mask"
+                mask-type="luminance"
+                maskUnits="userSpaceOnUse"
+                maskContentUnits="userSpaceOnUse"
+                x="0"
+                y="0"
+                width="0"
+                height="0"
+            >
+                <rect class="mask-base" x="0" y="0" width="0" height="0" fill="white" />
+                <g class="mask-cutouts"></g>
+            </mask>
+        </defs>
+    </svg>
 
 
 <style>
@@ -104,6 +126,8 @@ const logos = {
 
         border-style: solid;
         border-color: black;
+        
+        /* box-shadow: 5px 5px var(--shadow-color); */
     }
 
     .profile-image img {
@@ -141,7 +165,7 @@ const logos = {
         margin: 0 2px;
         padding: 2px 8px;
         color: black;
-        background: white;
+        background: transparent;
         border: 1px solid var(--accent);
         border-radius: 5px;
         font-size: 0.88em;
@@ -157,6 +181,13 @@ const logos = {
         object-fit: contain;
     }
 
+    .mask-definitions {
+        position: absolute;
+        width: 0;
+        height: 0;
+        overflow: hidden;
+    }
+
     @media (max-width: 420px) {
         .about-header {
             align-items: flex-start;
@@ -170,3 +201,67 @@ const logos = {
         }
     }
 </style>
+
+<script>
+    const mask = document.querySelector<SVGMaskElement>("#about-card-mask");
+    const card = mask?.closest<HTMLElement>(".container");
+    const maskBase = mask?.querySelector<SVGRectElement>(".mask-base");
+    const cutouts = mask?.querySelector<SVGGElement>(".mask-cutouts");
+
+    if (!mask || !card || !maskBase || !cutouts) {
+        throw new Error("Unable to initialize the about card technology mask.");
+    }
+
+    const technologies = Array.from(card.querySelectorAll<HTMLElement>(".technology"));
+    const svgNamespace = "http://www.w3.org/2000/svg";
+
+    function updateMask() {
+        const width = card.clientWidth;
+        const height = card.clientHeight;
+        const cardBounds = card.getBoundingClientRect();
+
+        mask.setAttribute("width", `${width}`);
+        mask.setAttribute("height", `${height}`);
+        maskBase.setAttribute("width", `${width}`);
+        maskBase.setAttribute("height", `${height}`);
+
+        const rectangles: SVGRectElement[] = [];
+
+        technologies.forEach((technology) => {
+            const style = window.getComputedStyle(technology);
+            const borderLeft = parseFloat(style.borderLeftWidth);
+            const borderRight = parseFloat(style.borderRightWidth);
+            const borderTop = parseFloat(style.borderTopWidth);
+            const borderBottom = parseFloat(style.borderBottomWidth);
+            const radiusX = Math.max(0, parseFloat(style.borderTopLeftRadius) - borderLeft);
+            const radiusY = Math.max(0, parseFloat(style.borderTopLeftRadius) - borderTop);
+            const bounds = technology.getBoundingClientRect();
+            const rectangle = document.createElementNS(svgNamespace, "rect");
+            const x = bounds.left - cardBounds.left - card.clientLeft + borderLeft;
+            const y = bounds.top - cardBounds.top - card.clientTop + borderTop;
+            const rectangleWidth = bounds.width - borderLeft - borderRight;
+            const rectangleHeight = bounds.height - borderTop - borderBottom;
+
+            if (rectangleWidth <= 0 || rectangleHeight <= 0) return;
+
+            rectangle.setAttribute("x", `${x}`);
+            rectangle.setAttribute("y", `${y}`);
+            rectangle.setAttribute("width", `${rectangleWidth}`);
+            rectangle.setAttribute("height", `${rectangleHeight}`);
+            rectangle.setAttribute("rx", `${radiusX}`);
+            rectangle.setAttribute("ry", `${radiusY}`);
+            rectangle.setAttribute("fill", "black");
+            rectangles.push(rectangle);
+        });
+
+        cutouts.replaceChildren(...rectangles);
+    }
+
+    updateMask();
+
+    const resizeObserver = new ResizeObserver(updateMask);
+    resizeObserver.observe(card);
+    technologies.forEach((technology) => resizeObserver.observe(technology));
+    window.addEventListener("resize", updateMask, { passive: true });
+    document.fonts.ready.then(updateMask);
+</script>
