@@ -5,6 +5,7 @@ import icpc_logo from '../assets/icpc.ico';
 import Location_icon from '../assets/location.svg';
 import Github_icon from '../assets/github-icon.svg';
 import Email_icon from '../assets/email.svg';
+import Linkedin_icon from '../assets/linkedin.svg';
 
 const name = "Islam Abouzeid";
 const title = "Full Stack Developer";
@@ -17,71 +18,75 @@ const logos = {
 };
 ---
 
-    <header class="about-header">
-        <div class="info">
+<header class="about-header">
+    <div class="info">
+        <div class="info-name-links">
             <h1 class="info-name" id="about-name">{name}</h1>
-            <p class="info-title">{title}</p>
-            <p class="info-location">
-                <Location_icon class="info-icon"/>
-                {location}
-            </p>
             <div class="links">
-                <a class="info-link" href="islammohsen165@gmail.com">
-                    <Email_icon class="info-icon"/>
-                    islammohsen165@gmail.com
-                </a>
                 <a class="info-link" href="github.com/Solsen165">
                     <Github_icon class="info-icon"/>
-                    Solsen165
+                </a>
+                <a class="info-link" href="https://www.linkedin.com/in/islam-mohsen-96a3a2216">
+                    <Linkedin_icon class="info-icon"/>
+                </a>
+                <a class="info-link" href="islammohsen165@gmail.com">
+                    <Email_icon class="info-icon"/>
                 </a>
             </div>
         </div>
-        <div class="profile-image">
-            <Image src={profile_image} alt={name} />
-        </div>
-    </header>
-
-    <div class="accent-rule" aria-hidden="true"></div>
-
-    <div class="about-body">
-        <p>
-            I'm a full-stack developer specializing in
-            <span class="technology"><img src={logos.dotnet} alt="" aria-hidden="true" />.NET</span>.
+        <p class="info-title">{title}</p>
+        <p class="info-location">
+            <Location_icon class="info-icon"/>
+            {location}
         </p>
-        <p>
-            I build desktop applications with
-            <span class="technology"><img src={logos.dotnet} alt="" aria-hidden="true" />WPF</span>, 
-            as well as web applications with
-            <span class="technology"><img src={logos.dotnet} alt="" aria-hidden="true" />ASP.NET</span>
-            and
-            <span class="technology"><img src={logos.vue} alt="" aria-hidden="true" />Vue</span>
-            or
-            <span class="technology"><img src={logos.angular} alt="" aria-hidden="true" />Angular</span>.
-        </p>
-        <p>
-            I've also mentored fellow students in competitive programming and supported their participation in 
-            <span class="technology"><img src={logos.icpc}/>ICPC</span>
-            competitions.
-        </p>
+        
     </div>
+    <div class="profile-image">
+        <Image src={profile_image} alt={name} />
+    </div>
+</header>
 
-    <svg class="mask-definitions" aria-hidden="true">
-        <defs>
-            <mask
-                id="about-card-mask"
-                mask-type="luminance"
-                maskUnits="userSpaceOnUse"
-                maskContentUnits="userSpaceOnUse"
-                x="0"
-                y="0"
-                width="0"
-                height="0"
-            >
-                <rect class="mask-base" x="0" y="0" width="0" height="0" fill="white" />
-                <g class="mask-cutouts"></g>
-            </mask>
-        </defs>
-    </svg>
+<div class="accent-rule" aria-hidden="true"></div>
+
+<div class="about-body">
+    <p>
+        I'm a full-stack developer specializing in
+        <span class="technology"><img src={logos.dotnet} alt="" aria-hidden="true" />.NET</span>.
+    </p>
+    <p>
+        I build desktop applications with
+        <span class="technology"><img src={logos.dotnet} alt="" aria-hidden="true" />WPF</span>, 
+        as well as web applications with
+        <span class="technology"><img src={logos.dotnet} alt="" aria-hidden="true" />ASP.NET</span>
+        and
+        <span class="technology"><img src={logos.vue} alt="" aria-hidden="true" />Vue</span>
+        or
+        <span class="technology"><img src={logos.angular} alt="" aria-hidden="true" />Angular</span>.
+    </p>
+    <p>
+        I've also mentored fellow students in competitive programming and supported their participation in 
+        <span class="technology"><img src={logos.icpc}/>ICPC</span>
+        competitions.
+    </p>
+</div>
+
+<svg class="mask-definitions" aria-hidden="true">
+    <defs>
+        <mask
+            id="about-card-mask"
+            mask-type="luminance"
+            maskUnits="userSpaceOnUse"
+            maskContentUnits="userSpaceOnUse"
+            x="0"
+            y="0"
+            width="0"
+            height="0"
+        >
+            <rect class="mask-base" x="0" y="0" width="0" height="0" fill="white" />
+            <g class="mask-cutouts"></g>
+        </mask>
+    </defs>
+</svg>
 
 
 <style>
@@ -97,6 +102,11 @@ const logos = {
     }
 
     .info {
+        
+    }
+    .info-name-links {
+        display: flex;
+        flex-direction: row;
         
     }
 
@@ -134,6 +144,7 @@ const logos = {
         align-items: flex-start;
         gap: 6px;
         margin-top: 8px;
+        margin-left:10px;
     }
 
     .info-link {
@@ -142,9 +153,9 @@ const logos = {
         gap: 8px;
         text-decoration: none;
     }
+
     .info-icon {
-        width: 1em;
-        height: 1em;
+        width: 1.5em;
         fill: var(--accent);
     }
     
