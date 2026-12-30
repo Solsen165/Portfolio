@@ -1,0 +1,17 @@
+[
+    {
+        "Name": "Movie Browser",
+        "Summary": "Program for managing local movie and tv show library",
+        "Description": "Desktop application that scans your selected directories for local video files, then identifies each movie and tv show, and fetches their data from IMDB. It also arranges the show's episodes into their corresponding seasons and tracks watch history",
+
+        "Skills": [
+            "C#",
+            "WinForms",
+            "Sqlite",
+            "Wix toolkit"
+        ]
+    },
+    {
+        
+    }
+]

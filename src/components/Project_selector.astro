@@ -10,6 +10,7 @@
 
     <input type="radio" id="fun" name="type">
     <label class="fun" for="fun">Fun</label>
+
 </section>
 
 <style>
@@ -18,7 +19,8 @@
         display: flex;
         flex-direction: column;
         align-items: center;
-        justify-content:space-evenly;
+        justify-content:space-around;
+        margin: 0 10px;
 
     }
     label {
@@ -28,7 +30,7 @@
         border-radius: 5px;
         width: 100%;
         text-align: center;
-
+        
         background-color: var(--btn-color);
         padding: 5px;
 
@@ -51,6 +53,8 @@
         background-color: hsl(from var(--btn-color) h s 40%);
     }
 
+    /* button:pres */
+    input:active + label,
     input:checked + label {
         transform: translate(0, 2px);
         box-shadow: none;
@@ -59,5 +63,6 @@
 
     input {
         display: none;
+        
     }
 </style>
