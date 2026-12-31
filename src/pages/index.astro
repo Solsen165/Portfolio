@@ -3,8 +3,7 @@ import About from '../components/About.astro';
 import Layout from '../layouts/Layout.astro';
 import Wrap from '../layouts/Wrap.astro';
 import WrapOpaque from '../layouts/Wrap opaque.astro';
-import Projects from '../components/Projects.astro'
-import ProjectSelector from '../components/Project_selector.astro';
+import Projects from '../components/Projects.astro';
 
 
 
@@ -14,14 +13,7 @@ import ProjectSelector from '../components/Project_selector.astro';
 	<Wrap>
 		<About/>
 	</Wrap>
-	<section class="projects">
-		<WrapOpaque>
-			<ProjectSelector/>
-		</WrapOpaque>
-		<WrapOpaque>
-			<Projects/>
-		</WrapOpaque>
-	</section>
+	<Projects/>
 </Layout>
 
 <style>
@@ -30,13 +22,7 @@ import ProjectSelector from '../components/Project_selector.astro';
 		--back-sec: #f4ece2;
 
 		--accent: #A44A2F;
-	}
 
-	.projects {
-		display: flex;
-		flex-direction: row;
-		gap: 50px;
-		justify-content: space-between;
+		--muted: #4f596c;
 	}
-
 </style>

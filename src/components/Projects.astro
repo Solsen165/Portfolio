@@ -1,58 +1,37 @@
 ---
-const name = "Movie Browser";
-const summary = "Program for managing local movie and tv show library";
-const description = "Desktop application that scans your selected directories for local video files, then identifies each movie and tv show, and fetches their data from IMDB. It also arranges the show's episodes into their corresponding seasons and tracks watch history";
+import ProjectSelector from "./Project_selector.astro";
+import ProjectSmallCard from "./Project_small_card.astro";
+import WrapOpaque from "../layouts/Wrap opaque.astro";
 ---
-<section>
-    <div class="skills">
-        
-    </div>
-    <header class="project-header">
-        <h1 class="project-name">{name}</h1>
-        <p class="summary"> {summary}</p>
-        <p class="description"> {description}</p>
-    </header>
-    <div class="project-photo">
-        
-    </div>
+<section class="projects-section">
+    <section class="project-selector">
+        <WrapOpaque>
+            <ProjectSelector/>
+        </WrapOpaque>
+    </section>
+
+    <section class="projects-grid">
+        <WrapOpaque>
+            <ProjectSmallCard/>
+        </WrapOpaque>
+    </section>
 </section>
 
+
 <style>
-    section {
-        max-width: 1000px;
+    .projects-section {
         display: flex;
-        flex-direction: row;
-        gap:10px;
+		flex-direction: row;
+		gap: 50px;
+		justify-content: space-between;
+        align-items: center;
     }
 
-    .skills {
-        width: 150px;
-        /* corner-shape: squircle; */
-        border-radius: 50px;
-    }
-    .project-name,
-    .summary,
-    .description,
-    .project-photo
-    {
-        background-color: rgb(252, 242, 230);
-        padding: 5px;
-        border: 3px;
-        border-style: inset;
-        border-radius: 5px;
-        /* border-color: rgb(252, 242, 230); */
-    }
-    .project-photo {
-        width: 500px;
-        
+    .project-selector {
+        height: fit-content;
     }
 
-    .skills {
-        border: 2px;
-        border-color: black;
-        border-style: solid;
-
-        background-color: aliceblue;
+    .projects-grid {
+        display: grid;
     }
-
 </style>

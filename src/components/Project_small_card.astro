@@ -1,0 +1,111 @@
+---
+import { Image } from 'astro:assets';
+import Github_icon from '../assets/github-icon.svg';
+
+const name = "Movie Browser";
+const summary = "Program for managing local movie and tv show library";
+const description = "Desktop application that scans your selected directories for local video files, then identifies each movie and tv show, and fetches their data from IMDB. It also arranges the show's episodes into their corresponding seasons and tracks watch history";
+const image = import("../Projects/MovieBrowser.jpg");
+---
+<section>
+    <div class="skills">
+        
+    </div>
+    <div class="project-info">
+        <div class="project-photo">
+            <Image src={image} alt={name}/>
+        </div>
+        <div class="project-text">
+            <header class="project-header">
+                <h3 class="project-name">{name}</h3>
+                <a class="info-link" href="github.com/Solsen165">
+                    <Github_icon class="info-icon"/>
+                </a>
+            </header>
+            <p class="summary"> {summary}</p>
+            <!-- <p class="description"> {description}</p> -->
+        </div>
+    </div>
+</section>
+
+<style>
+    section {
+        max-width: 1000px;
+        display: grid;
+        /* flex-direction: row; */
+        grid-template-columns: 50px auto;
+        gap:10px;
+    }
+    .project-info {
+        display: flex;
+        flex-direction: column;   
+        
+    }
+    .project-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 10px;
+    }
+    .project-name {
+        margin: 0;
+        /* margin-top: 10px; */
+    }
+    .info-link {
+        color: var(--muted);
+        font-size: 0.82rem;
+    }
+    .info-icon {
+        width: 1.5em;
+        fill: var(--accent);
+    }
+    .summary {
+        font-size: 1rem;
+        margin: 0;
+        margin-top: 5px;
+        color: var(--muted);
+    }
+    .description {
+        font-size: 0.95rem;
+        color: var(--muted);
+    }
+    .project-text {
+        width: 380px;
+        max-width: 100%;
+    }
+    .project-photo
+    {
+        align-self: center;
+        /* background-color: rgb(252, 242, 230);
+        padding: 5px;
+        border: 3px;
+        border-style: inset;
+        border-radius: 5px;
+
+        width:250px; */
+        /* border-color: rgb(252, 242, 230); */
+    }
+
+    .project-photo img {
+        width: 300px;
+        height: auto;
+        
+        /* border: 3px; */
+        /* border-style: solid; */
+        /* border-radius: 5px; */
+    }
+
+    .skills {
+        box-sizing: border-box;
+        border: 2px;
+        border-color: black;
+        border-style: solid;
+
+        background-color: aliceblue;
+
+        width: 50px;
+        /* corner-shape: squircle; */
+        border-radius: 50px;
+    }
+
+</style>
