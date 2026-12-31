@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import Github_icon from '../assets/github-icon.svg';
+import MarbleContainer from './Marble_container.astro';
 
 const name = "Movie Browser";
 const summary = "Program for managing local movie and tv show library";
@@ -8,9 +9,10 @@ const description = "Desktop application that scans your selected directories fo
 const image = import("../Projects/MovieBrowser.jpg");
 ---
 <section>
-    <div class="skills">
+    <!-- <div class="skills">
         
-    </div>
+    </div> -->
+    <MarbleContainer/>
     <div class="project-info">
         <div class="project-photo">
             <Image src={image} alt={name}/>

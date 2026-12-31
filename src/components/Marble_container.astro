@@ -1,0 +1,96 @@
+---
+
+---
+<section class="marble-container">
+
+</section>
+
+<style>
+    section {
+        box-sizing: border-box;
+        border: 2px;
+        border-color: black;
+        border-style: solid;
+
+        background-color: aliceblue;
+
+        width: 50px;
+        height: 300px;
+        /* corner-shape: squircle; */
+        border-radius: 50px;
+        overflow: hidden;
+    }
+</style>
+
+
+<script>
+    import Matter from "matter-js";
+
+    const container = document.querySelector(".marble-container")
+
+    var Engine = Matter.Engine,
+    Render = Matter.Render,
+    Runner = Matter.Runner,
+    Bodies = Matter.Bodies,
+    Composite = Matter.Composite,
+    Mouse = Matter.Mouse,
+    MouseConstraint = Matter.MouseConstraint;
+
+    
+    var engine = Engine.create();
+
+    var width = container!.clientWidth;
+    var height = container!.clientHeight;
+    // create a renderer
+    var render = Render.create({
+        element: container,
+        engine: engine,
+        options: {
+            width: width,
+            height: height,
+            wireframes: false,
+            background: "transparent"
+        }
+    });
+    
+    var mouse = Mouse.create(render.canvas);
+    // mouse.pixelRatio = 2;
+    var mConstraint = MouseConstraint.create(engine, {
+        mouse: mouse, 
+        constraint: {
+            render: {visible: false}
+        }
+    });
+    
+    var thickness = 30;
+    // create two boxes and a ground
+    var boxA = Bodies.circle(0, 2, 20);
+    var boxB = Bodies.circle(0, 2, 20);
+
+    var top = Bodies.rectangle(
+        width/2, -thickness/2, width, thickness, { isStatic: true, render:{fillStyle: "red"} }
+    );
+    var leftWall = Bodies.rectangle(
+        -thickness/2 , height/2,thickness,height, {isStatic: true}
+    );
+    var rightWall = Bodies.rectangle(
+        width+ thickness/2, height/2,thickness,height, {isStatic: true}
+    );
+    var ground = Bodies.rectangle(
+        width/2, height+thickness/2, width*2, thickness, { isStatic: true, render:{fillStyle: "red"} }
+    );
+
+    
+    // add all of the bodies to the world
+    Composite.add(engine.world, [boxA,boxB, ground,top, leftWall, rightWall, mConstraint]);
+
+    // run the renderer
+    Render.run(render);
+
+    // create runner
+    var runner = Runner.create();
+
+
+    // run the engine
+    Runner.run(runner, engine);
+</script>
